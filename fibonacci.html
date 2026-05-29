@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fibonacci — Ahorro Progresivo</title>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="page-glow"></div>
+
+<nav>
+  <div class="nav-logo">F&amp;P</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="fibonacci.html" class="active">Fibonacci</a></li>
+    <li><a href="primos.html">Primos</a></li>
+    <li><a href="fusion.html">Fusión</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HEADER ── -->
+<div class="page-header">
+  <div class="page-back">
+    <a href="index.html" class="btn btn-back">← Volver al inicio</a>
+  </div>
+  <div class="page-eyebrow">01 — Fibonacci</div>
+  <h1 class="page-title">Sistema de <span class="accent">Ahorro</span><br/>Inteligente</h1>
+  <p class="page-desc">
+    Simula un plan de ahorro donde cada depósito mensual sigue la serie de Fibonacci.
+    Una estrategia financiera que crece de forma natural — como la naturaleza misma.
+  </p>
+</div>
+
+<div class="page-content">
+
+  <!-- 01 Contexto -->
+  <div class="block anim-up d1">
+    <div class="block-label">Contexto del problema</div>
+    <h2>¿Por qué Fibonacci en las finanzas?</h2>
+    <p>Una persona desea ahorrar dinero durante varios meses. En lugar de depositar una cantidad fija —lo cual puede volverse difícil de sostener— decide usar la serie de Fibonacci: cada mes ahorra la suma de los dos meses anteriores.</p>
+    <p>Esto crea un crecimiento gradual y sostenible: los primeros meses son muy accesibles (Bs. 1, Bs. 1, Bs. 2…) y van aumentando con el tiempo, aprovechando el hábito del ahorro ya formado.</p>
+    <p><strong style="color:var(--gold)">Ejemplo:</strong> Mes 1: Bs.1 · Mes 2: Bs.1 · Mes 3: Bs.2 · Mes 4: Bs.3 · Mes 5: Bs.5 · Mes 6: Bs.8…</p>
+  </div>
+
+  <!-- 02 Algoritmo -->
+  <div class="block anim-up d2">
+    <div class="block-label">Explicación del algoritmo</div>
+    <h2>¿Cómo funciona Fibonacci?</h2>
+    <p>La serie de Fibonacci comienza con <code style="background:var(--gold-dim);color:var(--gold);padding:2px 8px;border-radius:4px;">0, 1</code> y cada siguiente número es la suma de los dos anteriores. Para el ahorro usamos la variante que comienza en <strong>1, 1</strong>.</p>
+    <p>El algoritmo utiliza únicamente tres variables (<strong>a</strong>, <strong>b</strong>, <strong>c</strong>) y un ciclo — sin arreglos. En cada iteración: <code style="background:var(--gold-dim);color:var(--gold);padding:2px 8px;border-radius:4px;">c = a + b → a = b → b = c</code>.</p>
+    <p>La complejidad es <strong>O(n)</strong> — muy eficiente incluso para muchos meses.</p>
+  </div>
+
+  <!-- 03 Formulario -->
+  <div class="block anim-up d3">
+    <div class="block-label">Calculadora</div>
+    <h2>¿Cuánto ahorrarás?</h2>
+    <p style="margin-bottom:24px;">Ingresa el número de meses de tu plan de ahorro.</p>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="inputMeses">Número de meses</label>
+        <input type="number" id="inputMeses" min="1" max="30" placeholder="ej: 12"/>
+      </div>
+      <button class="btn btn-primary" onclick="calcularFibonacci()">Calcular ahorro →</button>
+    </div>
+    <p id="errorFib" style="color:#F87171;font-size:0.82rem;margin-top:10px;"></p>
+  </div>
+
+  <!-- 04 Resultado -->
+  <div class="block result-box" id="resultFib">
+    <div class="block-label">Resultado</div>
+    <h2>Tu plan de ahorro</h2>
+
+    <div class="result-stat-grid" style="margin-bottom:28px;">
+      <div class="stat-card">
+        <span class="stat-value" id="statMeses">—</span>
+        <span class="stat-label">Meses</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statTotal">—</span>
+        <span class="stat-label">Total ahorrado</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="statMaximo">—</span>
+        <span class="stat-label">Último depósito</span>
+      </div>
+    </div>
+
+    <p style="font-size:0.82rem;color:var(--text-dim);margin-bottom:8px;letter-spacing:0.1em;text-transform:uppercase;">Secuencia de depósitos</p>
+    <p id="fibSecuencia" style="font-family:var(--font-mono);color:var(--gold);font-size:0.88rem;margin-bottom:24px;line-height:1.8;word-break:break-word;"></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Mes</th><th>Depósito</th><th>Acumulado</th><th>¿Es primo?</th></tr>
+        </thead>
+        <tbody id="fibTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 05 Código -->
+  <div class="block anim-up">
+    <div class="block-label">Código utilizado</div>
+    <h2>JavaScript</h2>
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">script.js — calcularFibonacci()</span>
+      </div>
+      <pre><code><span class="kw">function</span> <span class="fn">calcularFibonacci</span>() {
+  <span class="cmt">// Leer datos con getElementById (requerimiento obligatorio)</span>
+  <span class="kw">var</span> <span class="var">meses</span> = parseInt(document.<span class="fn">getElementById</span>(<span class="str">'inputMeses'</span>).value);
+
+  <span class="cmt">// Calcular Fibonacci sin arrays — solo variables simples</span>
+  <span class="kw">var</span> <span class="var">a</span> = 1, <span class="var">b</span> = 1, <span class="var">c</span>;
+  <span class="kw">var</span> <span class="var">total</span> = 0;
+
+  <span class="kw">for</span> (<span class="kw">var</span> <span class="var">mes</span> = 1; <span class="var">mes</span> <= <span class="var">meses</span>; <span class="var">mes</span>++) {
+    <span class="kw">var</span> <span class="var">deposito</span>;
+    <span class="kw">if</span> (<span class="var">mes</span> === 1)      { <span class="var">deposito</span> = 1; }
+    <span class="kw">else if</span> (<span class="var">mes</span> === 2) { <span class="var">deposito</span> = 1; }
+    <span class="kw">else</span> {
+      <span class="var">c</span> = <span class="var">a</span> + <span class="var">b</span>;
+      <span class="var">a</span> = <span class="var">b</span>;
+      <span class="var">b</span> = <span class="var">c</span>;
+      <span class="var">deposito</span> = <span class="var">c</span>;
+    }
+    <span class="var">total</span> += <span class="var">deposito</span>;
+  }
+
+  <span class="cmt">// Mostrar en página con getElementById</span>
+  document.<span class="fn">getElementById</span>(<span class="str">'statTotal'</span>).textContent = <span class="str">'Bs. '</span> + <span class="var">total</span>;
+}</code></pre>
+    </div>
+  </div>
+
+  <!-- 06 Conclusión -->
+  <div class="block anim-up">
+    <div class="block-label">Conclusión</div>
+    <h2>¿Cómo ayuda la matemática?</h2>
+    <p>La serie de Fibonacci ofrece una curva de crecimiento natural que es psychológicamente más fácil de adoptar: los compromisos iniciales son muy pequeños y el hábito del ahorro se forma antes de que los montos se vuelvan significativos.</p>
+    <p>Este patrón —observado en la naturaleza, en el arte y en la arquitectura— demuestra que las matemáticas no son solo teoría: son una herramienta práctica para mejorar nuestra vida financiera.</p>
+    <div style="margin-top:24px;">
+      <a href="index.html" class="btn btn-back">← Volver al inicio</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">Fibonacci &amp; Primos</div>
+  <div class="footer-text">Desafío Web 2025 · HTML · CSS · JavaScript</div>
+  <div class="footer-text"><a href="index.html" style="color:var(--gold)">← Inicio</a></div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

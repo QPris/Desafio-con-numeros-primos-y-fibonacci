@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fibonacci & Primos — Desafío Web</title>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="page-glow"></div>
+
+<!-- NAVEGACIÓN -->
+<nav>
+  <div class="nav-logo">F&amp;P</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Inicio</a></li>
+    <li><a href="fibonacci.html">Fibonacci</a></li>
+    <li><a href="primos.html">Primos</a></li>
+    <li><a href="fusion.html">Fusión</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">✦ Desafío Web 2026</div>
+  <h1 class="hero-title">
+    Matemáticas que<br/>
+    <span class="accent">resuelven problemas</span><br/>
+    reales
+  </h1>
+  <p class="hero-subtitle">
+    Fibonacci y Números Primos aplicados al mundo real — desde el ahorro progresivo hasta la seguridad informática.
+  </p>
+  <p class="hero-author">Desarrollado por <span>Priscila Quispe</span> · Desafío Web 2025</p>
+  <div class="hero-cta">
+    <a href="fibonacci.html" class="btn btn-primary">Explorar ejercicios</a>
+    <a href="#ejercicios" class="btn btn-secondary">Ver resumen</a>
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- TARJETAS -->
+<section class="section" id="ejercicios">
+  <div class="section-label">Ejercicios interactivos</div>
+  <h2 class="section-title">Elige un <span>problema real</span></h2>
+
+  <div class="cards-grid">
+
+    <div class="exercise-card" onclick="window.location='fibonacci.html'">
+      <div class="card-number">01 — Fibonacci</div>
+      <span class="card-icon">🌀</span>
+      <h3 class="card-title">Sistema de Ahorro Inteligente</h3>
+      <p class="card-desc">Simula un plan de ahorro donde cada depósito mensual sigue la serie de Fibonacci, creciendo de forma natural y progresiva.</p>
+      <p class="card-real">💡 Problema real: planificación financiera personal</p>
+      <button class="btn btn-outline" onclick="event.stopPropagation(); window.location='fibonacci.html'">Ver ejercicio →</button>
+    </div>
+
+    <div class="exercise-card" onclick="window.location='primos.html'">
+      <div class="card-number">02 — Primos</div>
+      <span class="card-icon">🔐</span>
+      <h3 class="card-title">Generador de Contraseñas Seguras</h3>
+      <p class="card-desc">Verifica si un número puede servir como clave segura. Si no es primo, el sistema genera automáticamente una contraseña más robusta.</p>
+      <p class="card-real">💡 Problema real: seguridad informática y criptografía</p>
+      <button class="btn btn-outline" onclick="event.stopPropagation(); window.location='primos.html'">Ver ejercicio →</button>
+    </div>
+
+    <div class="exercise-card" onclick="window.location='fusion.html'">
+      <div class="card-number">03 — Fusión</div>
+      <span class="card-icon">✨</span>
+      <h3 class="card-title">Detector de Códigos Especiales</h3>
+      <p class="card-desc">Genera una secuencia de Fibonacci y detecta cuáles valores son también números primos — los más raros y valiosos del universo matemático.</p>
+      <p class="card-real">💡 Problema real: análisis de patrones matemáticos</p>
+      <button class="btn btn-outline" onclick="event.stopPropagation(); window.location='fusion.html'">Ver ejercicio →</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Fibonacci &amp; Primos</div>
+  <div class="footer-text">Desafío Web 2025 · HTML · CSS · JavaScript</div>
+  <div class="footer-text">
+    <a href="https://github.com/tu-usuario" style="color:var(--gold)">GitHub →</a>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

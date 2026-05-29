@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Números Primos — Contraseñas Seguras</title>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="page-glow"></div>
+
+<nav>
+  <div class="nav-logo">F&amp;P</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="fibonacci.html">Fibonacci</a></li>
+    <li><a href="primos.html" class="active">Primos</a></li>
+    <li><a href="fusion.html">Fusión</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-header">
+  <div class="page-back">
+    <a href="index.html" class="btn btn-back">← Volver al inicio</a>
+  </div>
+  <div class="page-eyebrow">02 — Números Primos</div>
+  <h1 class="page-title">Generador de <span class="accent">Contraseñas</span><br/>Seguras</h1>
+  <p class="page-desc">
+    Verifica si un número puede ser una clave segura. Si no es primo, el sistema genera automáticamente una contraseña más robusta usando números primos reales.
+  </p>
+</div>
+
+<div class="page-content">
+
+  <!-- 01 Contexto -->
+  <div class="block anim-up d1">
+    <div class="block-label">Contexto del problema</div>
+    <h2>¿Por qué los primos protegen tu información?</h2>
+    <p>Los números primos son la base de la criptografía moderna. El algoritmo RSA —que protege tus transacciones bancarias, correos y contraseñas— depende de que factorizar el producto de dos primos grandes es computacionalmente imposible.</p>
+    <p>Un número primo es aquel que solo es divisible entre 1 y sí mismo: 2, 3, 5, 7, 11, 13, 17… Su impredecibilidad y rareza los hacen perfectos como base de claves seguras.</p>
+    <p><strong style="color:var(--gold)">Ejemplo de clave generada:</strong> PX-17-29-SEC — usa primos para crear una contraseña difícil de adivinar.</p>
+  </div>
+
+  <!-- 02 Algoritmo -->
+  <div class="block anim-up d2">
+    <div class="block-label">Explicación del algoritmo</div>
+    <h2>Verificación de número primo</h2>
+    <p>El algoritmo clásico cuenta todos los divisores del número. Si el contador es exactamente <strong>2</strong> (solo 1 y el número mismo), entonces es primo.</p>
+    <p>Para generar la contraseña cuando el número no es primo, el sistema busca los tres primeros primos mayores al número ingresado y los combina en el formato <code style="background:var(--gold-dim);color:var(--gold);padding:2px 8px;border-radius:4px;">PX-p1-p2-p3-SEC</code>.</p>
+    <p>Complejidad: <strong>O(n)</strong> para la verificación. Simple, claro y efectivo.</p>
+  </div>
+
+  <!-- 03 Formulario -->
+  <div class="block anim-up d3">
+    <div class="block-label">Verificador</div>
+    <h2>Analizar número</h2>
+    <p style="margin-bottom:24px;">Ingresa un número y descubre si puede ser una clave de seguridad.</p>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="inputNumero">Número a verificar</label>
+        <input type="number" id="inputNumero" min="1" max="99999" placeholder="ej: 97"/>
+      </div>
+      <button class="btn btn-primary" onclick="verificarPrimo()">Verificar →</button>
+    </div>
+    <p id="errorPrimo" style="color:#F87171;font-size:0.82rem;margin-top:10px;"></p>
+  </div>
+
+  <!-- 04 Resultado -->
+  <div class="block result-box" id="resultPrimo">
+    <div class="block-label">Resultado</div>
+    <h2>Análisis de seguridad</h2>
+
+    <div id="primoBadge" class="result-badge badge-warning" style="margin-bottom:24px;">
+      — Esperando análisis —
+    </div>
+
+    <div class="result-stat-grid" style="margin-bottom:24px;">
+      <div class="stat-card">
+        <span class="stat-value" id="primoNumero">—</span>
+        <span class="stat-label">Número analizado</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="primoEstado">—</span>
+        <span class="stat-label">Estado</span>
+      </div>
+    </div>
+
+    <!-- Barra de seguridad -->
+    <div class="security-bar-wrap">
+      <div class="security-bar-label">
+        <span>Nivel de seguridad</span>
+        <span id="securityLevel">0%</span>
+      </div>
+      <div class="security-bar-track">
+        <div class="security-bar-fill" id="securityBarFill"></div>
+      </div>
+    </div>
+
+    <!-- Contraseña generada (solo si no es primo) -->
+    <div id="passSection" style="display:none;margin-top:24px;">
+      <p style="font-size:0.82rem;color:var(--text-dim);margin-bottom:10px;letter-spacing:0.1em;text-transform:uppercase;">Contraseña generada automáticamente</p>
+      <div class="password-display" id="passwordDisplay"></div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;">
+        <div class="stat-card" style="flex:1;min-width:120px;">
+          <span class="stat-value" id="passNivel" style="font-size:1.2rem;">—</span>
+          <span class="stat-label">Seguridad</span>
+        </div>
+        <div class="stat-card" style="flex:2;min-width:180px;">
+          <span class="stat-value" id="passPrimos" style="font-size:1rem;"></span>
+          <span class="stat-label">Primos usados</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 Código -->
+  <div class="block anim-up">
+    <div class="block-label">Código utilizado</div>
+    <h2>JavaScript</h2>
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">script.js — verificarPrimo()</span>
+      </div>
+      <pre><code><span class="kw">function</span> <span class="fn">esPrimo</span>(<span class="var">n</span>) {
+  <span class="kw">var</span> <span class="var">contador</span> = 0;
+  <span class="kw">for</span> (<span class="kw">var</span> <span class="var">i</span> = 1; <span class="var">i</span> <= <span class="var">n</span>; <span class="var">i</span>++) {
+    <span class="kw">if</span> (<span class="var">n</span> % <span class="var">i</span> === 0) <span class="var">contador</span>++;
+  }
+  <span class="kw">return</span> <span class="var">contador</span> === 2;
+}
+
+<span class="kw">function</span> <span class="fn">verificarPrimo</span>() {
+  <span class="cmt">// Leer datos con getElementById (requerimiento obligatorio)</span>
+  <span class="kw">var</span> <span class="var">numero</span> = parseInt(document.<span class="fn">getElementById</span>(<span class="str">'inputNumero'</span>).value);
+  <span class="kw">var</span> <span class="var">primo</span>  = <span class="fn">esPrimo</span>(<span class="var">numero</span>);
+
+  <span class="cmt">// Mostrar resultado con getElementById</span>
+  document.<span class="fn">getElementById</span>(<span class="str">'primoEstado'</span>).textContent =
+    <span class="var">primo</span> ? <span class="str">'Número primo'</span> : <span class="str">'No es primo'</span>;
+
+  <span class="kw">if</span> (!<span class="var">primo</span>) {
+    <span class="cmt">// Generar contraseña con los 3 siguientes primos</span>
+    <span class="kw">var</span> <span class="var">pass</span> = <span class="str">'PX-'</span> + p1 + <span class="str">'-'</span> + p2 + <span class="str">'-'</span> + p3 + <span class="str">'-SEC'</span>;
+    document.<span class="fn">getElementById</span>(<span class="str">'passwordDisplay'</span>).textContent = <span class="var">pass</span>;
+  }
+}</code></pre>
+    </div>
+  </div>
+
+  <!-- 06 Conclusión -->
+  <div class="block anim-up">
+    <div class="block-label">Conclusión</div>
+    <h2>La matemática que protege el internet</h2>
+    <p>Sin los números primos, la seguridad digital moderna no existiría. Cada vez que ves un candado en tu navegador, hay primos trabajando detrás para proteger tu información.</p>
+    <p>Este ejercicio demuestra el primer paso de ese proceso: identificar si un número tiene las propiedades matemáticas necesarias para ser parte de una clave segura.</p>
+    <div style="margin-top:24px;">
+      <a href="index.html" class="btn btn-back">← Volver al inicio</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">Fibonacci &amp; Primos</div>
+  <div class="footer-text">Desafío Web 2025 · HTML · CSS · JavaScript</div>
+  <div class="footer-text"><a href="index.html" style="color:var(--gold)">← Inicio</a></div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

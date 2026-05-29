@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fusión — Fibonacci + Primos</title>
+  <link rel="stylesheet" href="css/estilos.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<div class="page-glow"></div>
+
+<nav>
+  <div class="nav-logo">F&amp;P</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="fibonacci.html">Fibonacci</a></li>
+    <li><a href="primos.html">Primos</a></li>
+    <li><a href="fusion.html" class="active">Fusión</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="page-header">
+  <div class="page-back">
+    <a href="index.html" class="btn btn-back">← Volver al inicio</a>
+  </div>
+  <div class="page-eyebrow">03 — Fusión</div>
+  <h1 class="page-title">Detector de <span class="accent">Códigos</span><br/>Especiales</h1>
+  <p class="page-desc">
+    Genera una secuencia de Fibonacci y detecta automáticamente cuáles de sus valores son también números primos — los elementos más raros y valiosos de la secuencia.
+  </p>
+</div>
+
+<div class="page-content">
+
+  <!-- 01 Contexto -->
+  <div class="block anim-up d1">
+    <div class="block-label">Contexto del problema</div>
+    <h2>Códigos especiales en la naturaleza</h2>
+    <p>Los números que son a la vez Fibonacci y primos son extraordinariamente raros. En sistemas de seguridad avanzados, estas coincidencias matemáticas pueden usarse para generar identificadores únicos y difíciles de predecir.</p>
+    <p>De los primeros 20 términos de Fibonacci, solo 5 son también primos: 2, 3, 5, 13, 89. Esto los hace perfectos como "códigos especiales" dentro de cualquier sistema.</p>
+    <p><strong style="color:var(--gold)">Los primos Fibonacci conocidos incluyen:</strong> 2, 3, 5, 13, 89, 233, 1597, 28657…</p>
+  </div>
+
+  <!-- 02 Algoritmo -->
+  <div class="block anim-up d2">
+    <div class="block-label">Explicación del algoritmo</div>
+    <h2>Fusión de dos algoritmos</h2>
+    <p>Este ejercicio combina los dos algoritmos anteriores:</p>
+    <p><strong>1.</strong> Se genera la secuencia de Fibonacci usando variables simples (<strong>a</strong>, <strong>b</strong>, <strong>c</strong>) sin arreglos.</p>
+    <p><strong>2.</strong> Para cada valor generado, se aplica la función <code style="background:var(--gold-dim);color:var(--gold);padding:2px 8px;border-radius:4px;">esPrimo(n)</code> que cuenta divisores.</p>
+    <p><strong>3.</strong> Los números que cumplen ambas condiciones se resaltan visualmente como "códigos especiales".</p>
+  </div>
+
+  <!-- 03 Formulario -->
+  <div class="block anim-up d3">
+    <div class="block-label">Generador</div>
+    <h2>Explorar la secuencia</h2>
+    <p style="margin-bottom:24px;">Ingresa cuántos términos de Fibonacci quieres analizar.</p>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="inputTerminos">Cantidad de términos</label>
+        <input type="number" id="inputTerminos" min="2" max="40" placeholder="ej: 15"/>
+      </div>
+      <button class="btn btn-primary" onclick="calcularFusion()">Analizar →</button>
+    </div>
+    <p id="errorFusion" style="color:#F87171;font-size:0.82rem;margin-top:10px;"></p>
+  </div>
+
+  <!-- 04 Resultado -->
+  <div class="block result-box" id="resultFusion">
+    <div class="block-label">Resultado</div>
+    <h2>Análisis de la secuencia</h2>
+
+    <div class="result-stat-grid" style="margin-bottom:28px;">
+      <div class="stat-card">
+        <span class="stat-value" id="fusionTerminos">—</span>
+        <span class="stat-label">Términos</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="fusionPrimos">—</span>
+        <span class="stat-label">Primos hallados</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="fusionPct">—</span>
+        <span class="stat-label">% son primos</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value" id="fusionMax">—</span>
+        <span class="stat-label">Valor máximo</span>
+      </div>
+    </div>
+
+    <p style="font-size:0.82rem;color:var(--text-dim);margin-bottom:12px;letter-spacing:0.1em;text-transform:uppercase;">
+      Visualización — <span style="color:var(--gold)">✦ Dorado = primo</span>
+    </p>
+    <div class="chips" id="fusionChips"></div>
+
+    <div style="margin-top:28px;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Valor Fibonacci</th><th>¿Es primo?</th><th>Clasificación</th></tr>
+          </thead>
+          <tbody id="fusionTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 Código -->
+  <div class="block anim-up">
+    <div class="block-label">Código utilizado</div>
+    <h2>JavaScript</h2>
+    <div class="code-block" style="margin-top:20px;">
+      <div class="code-header">
+        <div class="code-dots"><span></span><span></span><span></span></div>
+        <span class="code-filename">script.js — calcularFusion()</span>
+      </div>
+      <pre><code><span class="kw">function</span> <span class="fn">calcularFusion</span>() {
+  <span class="cmt">// Leer datos con getElementById (requerimiento obligatorio)</span>
+  <span class="kw">var</span> <span class="var">terminos</span> = parseInt(document.<span class="fn">getElementById</span>(<span class="str">'inputTerminos'</span>).value);
+
+  <span class="kw">var</span> <span class="var">a</span> = 0, <span class="var">b</span> = 1, <span class="var">c</span>;
+  <span class="kw">var</span> <span class="var">totalPrimos</span> = 0;
+
+  <span class="kw">for</span> (<span class="kw">var</span> <span class="var">t</span> = 1; <span class="var">t</span> <= <span class="var">terminos</span>; <span class="var">t</span>++) {
+    <span class="kw">var</span> <span class="var">val</span>;
+    <span class="kw">if</span> (<span class="var">t</span> === 1)      { <span class="var">val</span> = 0; }
+    <span class="kw">else if</span> (<span class="var">t</span> === 2) { <span class="var">val</span> = 1; }
+    <span class="kw">else</span> {
+      <span class="var">c</span> = <span class="var">a</span> + <span class="var">b</span>;
+      <span class="var">a</span> = <span class="var">b</span>;
+      <span class="var">b</span> = <span class="var">c</span>;
+      <span class="var">val</span> = <span class="var">c</span>;
+    }
+    <span class="cmt">// Verificar si el valor Fibonacci es también primo</span>
+    <span class="kw">if</span> (<span class="fn">esPrimo</span>(<span class="var">val</span>)) <span class="var">totalPrimos</span>++;
+  }
+
+  <span class="cmt">// Mostrar estadísticas con getElementById</span>
+  document.<span class="fn">getElementById</span>(<span class="str">'fusionPrimos'</span>).textContent = <span class="var">totalPrimos</span>;
+}</code></pre>
+    </div>
+  </div>
+
+  <!-- 06 Conclusión -->
+  <div class="block anim-up">
+    <div class="block-label">Conclusión</div>
+    <h2>La rareza como fortaleza</h2>
+    <p>La escasez de números que son simultáneamente Fibonacci y primos los convierte en elementos matemáticos únicos. En sistemas criptográficos avanzados, esta rareza es precisamente lo que los hace valiosos.</p>
+    <p>Este ejercicio demuestra que combinar dos algoritmos simples puede producir resultados sorprendentes — una lección fundamental en programación: la complejidad emerge de la simplicidad bien combinada.</p>
+    <div style="margin-top:24px;">
+      <a href="index.html" class="btn btn-back">← Volver al inicio</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">Fibonacci &amp; Primos</div>
+  <div class="footer-text">Desafío Web 2025 · HTML · CSS · JavaScript</div>
+  <div class="footer-text"><a href="index.html" style="color:var(--gold)">← Inicio</a></div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
